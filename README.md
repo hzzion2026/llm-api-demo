@@ -1,36 +1,36 @@
-# LLM API Integration Demo
+# Multi-LLM API Router
 
-A FastAPI service that provides a unified interface to multiple LLM providers (OpenAI, Anthropic, Groq). Built for production with async support, rate limiting, and structured outputs.
+A lightweight unified API gateway that provides a consistent interface to multiple Large Language Model providers - OpenAI (GPT-4o), Anthropic (Claude), and Groq (Llama).
 
-## Features
+## Project Overview
 
-- **Multi-provider support:** OpenAI GPT-4, Anthropic Claude, Groq Llama
-- **Unified response format** across all providers
-- **Async streaming** support
-- **Rate limiting** and retry logic
-- **Structured JSON mode** for reliable parsing
-- **Docker Compose** setup
-- Test suite
+| Attribute | Detail |
+|-----------|--------|
+| Type | AI/LLM API Gateway |
+| Providers | OpenAI, Anthropic, Groq |
+| Auth | Environment-variable API keys |
+| Deployment | Docker or native Python |
+
+## Technical Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | FastAPI (Python 3.11) |
+| LLM SDKs | openai, anthropic, httpx |
+| Validation | Pydantic v2 |
+| Container | Docker |
+
+## Key Features
+
+- Provider-agnostic POST /chat endpoint routes to any provider
+- GET /models lists available models per provider
+- Factory pattern for clean provider configuration
+- Async streaming with proper error handling
+- Environment-variable based API key management
 
 ## Quick Start
 
 ```bash
-docker-compose up --build
+pip install -r requirements.txt
+uvicorn app:app --reload --host 0.0.0.0 --port 8000
 ```
-
-## API
-
-- `POST /chat` — Send a prompt to any supported LLM
-- `GET /models` — List available models
-- `GET /health` — Health check
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Framework | FastAPI (Python) |
-| LLM SDKs | OpenAI, Anthropic, Groq |
-| Async | asyncio + httpx |
-| Validation | Pydantic v2 |
-| Testing | pytest |
-| Container | Docker |
