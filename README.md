@@ -34,3 +34,6 @@ A lightweight unified API gateway that provides a consistent interface to multip
 pip install -r requirements.txt
 uvicorn app:app --reload --host 0.0.0.0 --port 8000
 ```
+
+---
+*Portfolio & case studies: [hzzion2026.github.io/portfolio](https://hzzion2026.github.io/portfolio/)*
